@@ -53,17 +53,22 @@ function seleccionarAtaqueEnemigo() {
 
     if (ataqueAleatorio == 1) {
         ataqueEnemigo = "Fuego"
-        alert("El enemigo ha seleccionado el ataque de fuego")
         
     } else if (ataqueAleatorio == 2) {
         ataqueEnemigo = "Agua"
-        alert("El enemigo ha seleccionado el ataque de agua")
     } else {
         ataqueEnemigo = "Tierra"
-        alert("El enemigo ha seleccionado el ataque de tierra")
     }
     return ataqueEnemigo
-}   
+    
+} 
+
+function crearMensaje(resultado) {
+    let sectionMensajes = document.getElementById("mensajes")
+    let parrafo = document.createElement("p")
+    parrafo.innerHTML = "Tu mascota atacó con " + resultado + ", el enemigo atacó con " + seleccionarAtaqueEnemigo() + " - " + resultado
+    sectionMensajes.appendChild(parrafo)
+}
 
 function aleatorio(min, max) {
     return Math.floor(Math.random() * (max - min + 1) + min)
@@ -71,16 +76,19 @@ function aleatorio(min, max) {
 
 function ataqueFuego() {
     alert("¡Has seleccionado el ataque de fuego!")
+    crearMensaje("Fuego")
     seleccionarAtaqueEnemigo()
 }
 
 function ataqueAgua() {
     alert("¡Has seleccionado el ataque de agua!")
+    crearMensaje("Agua")            
     seleccionarAtaqueEnemigo()
 }
 
 function ataqueTierra() {
     alert("¡Has seleccionado el ataque de tierra!")
+    crearMensaje("Tierra")
     seleccionarAtaqueEnemigo()
 }
 
